@@ -1,0 +1,119 @@
+---
+import { getDict, resolveLocale, localizePath } from "../i18n";
+import { SITE } from "../docs/site";
+
+const locale = resolveLocale(Astro.currentLocale, Astro.url.pathname);
+const t = getDict(locale);
+const docHref = localizePath("/doc", locale);
+const venusHref = locale === "es" ? `${SITE.venus}/es/` : SITE.venus;
+---
+
+<footer
+  class="relative mt-20 border-t border-venus-500/10 bg-space/20 py-12 overflow-hidden"
+>
+  <div
+    class="venus-glow top-0 left-1/2 -translate-x-1/2 h-32 w-[120%] sm:w-full opacity-50"
+  >
+  </div>
+
+  <div class="mx-auto max-w-7xl px-6">
+    <div
+      class="flex flex-col items-center justify-between gap-12 md:flex-row md:items-start"
+    >
+      <div
+        class="flex flex-col items-center md:items-start text-center md:text-left"
+      >
+        <div class="flex items-center gap-2 mb-4 group">
+          <img
+            src="/android-chrome-192x192.png"
+            alt=""
+            width="24"
+            height="24"
+            loading="lazy"
+            decoding="async"
+            class="h-6 w-6 transition-transform duration-500 group-hover:rotate-12"
+          />
+          <span class="text-lg font-bold text-ink tracking-tight">
+            Venus RSS<span class="text-venus-300">.</span>
+          </span>
+        </div>
+        <p
+          class="max-w-70 text-sm text-faint leading-relaxed"
+          set:html={t.footer.tagline}
+        />
+      </div>
+
+      <div
+        class="grid grid-cols-2 gap-x-12 gap-y-10 sm:gap-x-20 md:gap-x-32 text-center md:text-left"
+      >
+        <div>
+          <h4
+            class="text-xs font-bold uppercase tracking-widest text-ink mb-5"
+          >
+            {t.footer.project}
+          </h4>
+          <ul class="space-y-3 text-sm text-faint">
+            <li>
+              <a
+                href={SITE.github}
+                target="_blank"
+                class="hover:text-venus-200 transition-colors">GitHub</a
+              >
+            </li>
+            <li>
+              <a
+                href={SITE.npm}
+                target="_blank"
+                class="hover:text-venus-200 transition-colors">NPM</a
+              >
+            </li>
+            <li>
+              <a
+                href={docHref}
+                class="hover:text-venus-200 transition-colors"
+                >{t.footer.docs}</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4
+            class="text-xs font-bold uppercase tracking-widest text-ink mb-5"
+          >
+            {t.footer.author}
+          </h4>
+          <ul class="space-y-3 text-sm text-faint">
+            <li>
+              <a
+                href="https://braydev.xyz"
+                class="hover:text-venus-200 transition-colors">braydev.xyz</a
+              >
+            </li>
+            <li>
+              <a
+                href={venusHref}
+                class="hover:text-venus-200 transition-colors">{t.footer.venus}</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://noticias.braydev.xyz"
+                class="hover:text-venus-200 transition-colors">BrayNews</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="mt-16 flex flex-col items-center border-t border-ink/5 pt-8 md:items-start"
+    >
+      <p class="text-[10px] sm:text-xs text-faint">
+        &copy; {new Date().getFullYear()} @braydev. {t.footer.built}
+      </p>
+
+    </div>
+  </div>
+</footer>

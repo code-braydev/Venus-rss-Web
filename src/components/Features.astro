@@ -1,0 +1,59 @@
+---
+import { getDict, resolveLocale } from "../i18n";
+
+const locale = resolveLocale(Astro.currentLocale, Astro.url.pathname);
+const f = getDict(locale).features;
+
+// Same icon language as the Venus site: simple 24px strokes.
+const icons = {
+  read: ["M4 11a9 9 0 0 1 9 9", "M4 4a16 16 0 0 1 16 16", "M5 19h.01"],
+  batch: ["M12 3 2 8l10 5 10-5-10-5z", "M2 13l10 5 10-5", "M2 18l10 5 10-5"],
+  build: ["M12 20h9", "M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"],
+  discover: ["M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0z", "m21 21-4.3-4.3"],
+  media: ["M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z", "m10 8 6 4-6 4z"],
+  errors: ["M12 3 2 21h20L12 3z", "M12 10v4", "M12 18h.01"],
+} as const;
+
+const cards = Object.entries(f.cards).map(([key, card]) => ({
+  ...card,
+  paths: icons[key as keyof typeof icons],
+}));
+---
+
+<section id="features" class="section-container">
+  <div class="mb-16 text-center">
+    <h2 class="text-4xl md:text-5xl title-gradient mb-4">{f.title}</h2>
+    <p class="text-muted max-w-2xl mx-auto leading-relaxed text-balance">{f.lead}</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    {
+      cards.map((card) => (
+        <div class="venus-card p-8 group">
+          <div class="absolute inset-0 bg-linear-to-br from-venus-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+          <div class="relative z-10">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="mb-4 text-venus-400"
+              aria-hidden="true"
+            >
+              {card.paths.map((d) => (
+                <path d={d} />
+              ))}
+            </svg>
+            <h3 class="text-xl font-bold text-ink mb-2">{card.title}</h3>
+            <p class="text-muted text-sm leading-relaxed">{card.body}</p>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>

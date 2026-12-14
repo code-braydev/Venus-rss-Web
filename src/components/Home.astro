@@ -1,0 +1,26 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "./Hero.astro";
+import CodeExample from "./CodeExample.astro";
+import Features from "./Features.astro";
+import WhySeparate from "./WhySeparate.astro";
+import Faq from "./Faq.astro";
+import { getDict } from "../i18n";
+import { homeJsonLd } from "../docs/seo";
+
+interface Props {
+  locale: "en" | "es";
+}
+
+const { locale } = Astro.props;
+const t = getDict(locale);
+const jsonLd = homeJsonLd(locale, t, t.layout.homeDescription);
+---
+
+<Layout jsonLd={jsonLd} autoRedirect={locale === "en"}>
+  <Hero />
+  <CodeExample />
+  <Features />
+  <WhySeparate />
+  <Faq />
+</Layout>

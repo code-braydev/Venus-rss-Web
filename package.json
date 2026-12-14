@@ -1,0 +1,22 @@
+{
+  "name": "venus-rss-website",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.4",
+    "@tailwindcss/vite": "^4.1.18",
+    "astro": "^7.4.1",
+    "tailwindcss": "^4.1.18"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.22.0"
+  }
+}

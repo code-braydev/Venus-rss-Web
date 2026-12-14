@@ -1,0 +1,158 @@
+---
+import { getDict, resolveLocale, localizePath } from "../i18n";
+
+const locale = resolveLocale(Astro.currentLocale, Astro.url.pathname);
+const t = getDict(locale);
+const docHref = localizePath("/doc", locale);
+---
+
+<section
+  class="relative flex min-h-screen items-center justify-center overflow-hidden px-4 sm:px-6 pt-20 pb-[18vh] sm:pb-[22vh]"
+>
+  <div class="relative z-10 mx-auto max-w-5xl text-center">
+    <div class="mb-6 sm:mb-8 flex justify-center animate-fade-in-up">
+      <span
+        class="inline-flex items-center gap-2 rounded-full border border-venus-500/20 bg-venus-500/5 px-3 py-1 sm:px-4 sm:py-1.5 text-[10px] sm:text-xs font-medium text-venus-300 backdrop-blur-sm"
+      >
+        <span class="relative flex h-2 w-2">
+          <span
+            class="absolute inline-flex h-full w-full animate-ping rounded-full bg-venus-400 opacity-75"
+          ></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-venus-300"
+          ></span>
+        </span>
+        {t.hero.badge}
+      </span>
+    </div>
+
+    <h1
+      class="mb-6 text-4xl sm:text-7xl lg:text-8xl title-gradient text-balance leading-[1.1]"
+    >
+      {t.hero.titleLine1} <br class="hidden sm:block" />
+      <span class="block sm:inline">{t.hero.titleLine2}</span>
+    </h1>
+
+    <p
+      class="mx-auto mb-10 max-w-2xl text-base leading-relaxed text-muted sm:text-xl px-2 sm:px-0"
+      set:html={t.hero.lead}
+    />
+
+    <div
+      class="flex flex-col items-stretch sm:items-center justify-center gap-4 sm:flex-row sm:gap-6 px-4 sm:px-0"
+    >
+      <a
+        href={docHref}
+        class="btn-primary group py-4 px-8 w-full sm:w-auto justify-center"
+      >
+        {t.hero.cta}
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="group-hover:translate-x-1 transition-transform"
+          ><path d="m9 18 6-6-6-6"></path></svg
+        >
+      </a>
+
+      <div
+        class="btn-command py-4 px-6 w-full sm:w-auto flex items-center justify-center overflow-hidden"
+      >
+        <span class="text-venus-400 font-mono mr-2">$</span>
+        <span id="command-text" class="truncate font-mono text-sm"
+          >npm install @braydev/venus-rss</span
+        >
+
+        <button
+          id="copy-btn"
+          data-failed={t.hero.copyFailed}
+          class="ml-4 text-faint hover:text-venus-200 transition-all shrink-0 active:scale-90"
+          title={t.hero.copyTitle}
+        >
+          <svg
+            id="icon-copy"
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="block"
+          >
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+            ></path>
+          </svg>
+
+          <svg
+            id="icon-check"
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#4ade80"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="hidden"
+          >
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 animate-bounce hidden md:block z-10 text-venus-950/70"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      ><path d="m7 13 5 5 5-5"></path><path d="m7 6 5 5 5-5"></path></svg
+    >
+  </div>
+</section>
+<script>
+  const copyBtn = document.getElementById("copy-btn");
+  const commandText = document.getElementById("command-text")?.innerText;
+  const iconCopy = document.getElementById("icon-copy");
+  const iconCheck = document.getElementById("icon-check");
+  const failedText = copyBtn?.getAttribute("data-failed") || "Copy failed:";
+
+  copyBtn?.addEventListener("click", async () => {
+    if (!commandText) return;
+
+    try {
+      await navigator.clipboard.writeText(commandText);
+
+      iconCopy?.classList.add("hidden");
+      iconCheck?.classList.remove("hidden");
+      copyBtn?.classList.replace("text-faint", "text-green-400");
+
+      setTimeout(() => {
+        iconCopy?.classList.remove("hidden");
+        iconCheck?.classList.add("hidden");
+        copyBtn?.classList.replace("text-green-400", "text-faint");
+      }, 2000);
+    } catch (err) {
+      console.error(failedText, err);
+    }
+  });
+</script>

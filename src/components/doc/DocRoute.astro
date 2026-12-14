@@ -1,0 +1,44 @@
+---
+/** Renders one docs page from the dictionary inside the docs layout. */
+import DocLayout from "../../layouts/DocLayout.astro";
+import CodeBlock from "../CodeBlock.astro";
+import DocTable from "../DocTable.astro";
+import { getDict, resolveLocale } from "../../i18n";
+import { getSnippets } from "../../docs/snippets";
+import type { DocPageId } from "../../docs/nav";
+
+interface Props {
+  id: DocPageId;
+}
+
+const { id } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale, Astro.url.pathname);
+const page = getDict(locale).pages[id];
+const sn = getSnippets(locale);
+---
+
+<DocLayout id={id}>
+  {
+    page.sections.map((s) => (
+      <section id={s.id} class="space-y-6 scroll-mt-32">
+        {s.heading && <h2 class="text-2xl font-bold text-ink">{s.heading}</h2>}
+        {s.prose && <p class="leading-relaxed text-muted" set:html={s.prose} />}
+        {s.points && (
+          <ul class="list-disc space-y-2 pl-5 leading-relaxed text-muted marker:text-venus-400">
+            {s.points.map((point) => (
+              <li set:html={point} />
+            ))}
+          </ul>
+        )}
+        {s.table && <DocTable headers={s.table.headers} rows={s.table.rows} />}
+        {s.code && (
+          <CodeBlock
+            code={sn[s.code.snippet]}
+            filename={s.code.file}
+            lang={s.code.lang}
+          />
+        )}
+      </section>
+    ))
+  }
+</DocLayout>

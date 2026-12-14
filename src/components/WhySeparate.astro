@@ -1,0 +1,38 @@
+---
+import { getDict, resolveLocale } from "../i18n";
+import { SITE } from "../docs/site";
+
+const locale = resolveLocale(Astro.currentLocale, Astro.url.pathname);
+const w = getDict(locale).why;
+const venusHref = locale === "es" ? `${SITE.venus}/es/` : SITE.venus;
+---
+
+<section id="why" class="section-container">
+  <div class="venus-card p-8 sm:p-12">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-5 lg:gap-12">
+      <div class="lg:col-span-2">
+        <p class="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-accent-soft">
+          {w.kicker}
+        </p>
+        <h2 class="mb-6 text-3xl md:text-4xl title-gradient text-balance">{w.title}</h2>
+        <div class="space-y-4 text-sm leading-relaxed text-muted sm:text-base">
+          <p>{w.p1}</p>
+          <p>{w.p2}</p>
+        </div>
+        <p class="mt-6 text-sm italic text-venus-300">{w.signature}</p>
+        <a href={venusHref} class="btn-command mt-6 w-fit">{w.cta} ↗</a>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-3">
+        {
+          w.traits.map((trait) => (
+            <div class="rounded-xl border border-ink/5 bg-surface-2 p-5 transition-colors hover:border-venus-500/30">
+              <h3 class="mb-2 text-lg font-bold text-ink">{trait.title}</h3>
+              <p class="text-sm leading-relaxed text-muted">{trait.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
